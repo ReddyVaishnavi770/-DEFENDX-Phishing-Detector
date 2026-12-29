@@ -1,0 +1,20 @@
+Date and Time,URL,Prediction,Confidence
+2026-12-24 14:59:36,https://www.google.com,Safe,99.8
+2026-12-24 15:00:14,https://www.google.com,Safe,99.8
+2026-12-24 15:03:16,https://www.google.com,Safe,99.8
+2026-12-28 14:05:59,http://secure-login-account-verify.example.com,Phishing,99.99
+2026-12-28 14:06:38,https://www.google.com,Safe,99.8
+2026-12-28 14:07:31,http://secure-login-account-verify.example.com,Phishing,99.99
+2026-12-28 14:07:32,http://secure-login-account-verify.example.com,Phishing,99.99
+2026-12-28 14:25:14,https://www.google.com,Safe,99.8
+2026-12-28 14:29:26,https://www.google.com,Safe,99.8
+2026-12-28 14:35:04,http://secure-login-account-verify.example.com,Phishing,99.99
+2026-12-28 14:39:49,https://www.google.com,Safe,99.8
+2026-12-28 14:49:08,https://www.google.com,Safe,99.8
+2026-12-28 14:53:02,https://www.google.com,Safe,99.8
+2026-12-28 14:57:29,https://www.google.com,Safe,99.8
+2026-12-28 15:05:09,https://www.google.com,Safe,99.8
+2026-12-28 15:20:07,https://www.google.com,Safe,99.8
+2026-12-28 15:21:21,http://secure-login-account-verify.example.com,Phishing,99.99
+2026-12-29 10:33:20,https://www.google.com,Safe,99.8,No match detected,,0
+2026-12-29 10:34:31,https://paypaI.com,Phishing,89.41,Potential impersonation,paypal,100.0

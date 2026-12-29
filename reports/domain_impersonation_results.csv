@@ -1,0 +1,9 @@
+URL,Result,Possible Brand,Similarity (%)
+https://www.google.com,No match detected,,0.0
+https://paypaI.com,Potential impersonation,paypal,100.0
+https://g00gle-login.com,Potential impersonation,google,70.59
+https://micros0ft-security.com,Potential impersonation,microsoft,69.23
+https://www.paypal.com,No match detected,,0.0
+https://amazon-security-check.com,Potential impersonation,amazon,48.0
+https://github.com,No match detected,,0.0
+https://secure-google-login.com,Potential impersonation,google,52.17

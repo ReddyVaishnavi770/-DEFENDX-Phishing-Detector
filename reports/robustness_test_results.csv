@@ -1,0 +1,13 @@
+URL,Prediction,Confidence (%)
+https://www.google.com,Safe,99.8
+https://www.wikipedia.org,Safe,99.64
+https://github.com,Phishing,85.87
+https://www.microsoft.com,Safe,98.22
+http://secure-login-account-verify.example.com,Phishing,99.99
+http://account-password-reset.example.com,Phishing,99.95
+https://paypal-security-check.example.com,Phishing,96.98
+http://192.0.2.10/login,Phishing,100.0
+https://example.com/login,Phishing,99.92
+https://example.com,Phishing,90.38
+http://login.example.com,Phishing,100.0
+https://www.example.com/account,Phishing,69.87

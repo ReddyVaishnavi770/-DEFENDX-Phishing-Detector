@@ -1,0 +1,21 @@
+URL,Prediction,Phishing Probability (%)
+https://www.google.com,Safe,0.2
+https://www.youtube.com,Safe,1.93
+https://www.wikipedia.org,Safe,0.36
+https://github.com,Phishing,85.87
+https://www.microsoft.com,Safe,1.78
+https://www.apple.com,Safe,0.74
+https://www.amazon.com,Safe,3.37
+https://www.linkedin.com,Safe,3.53
+https://www.instagram.com,Safe,1.97
+https://www.facebook.com,Safe,1.91
+https://www.python.org,Safe,0.37
+https://www.openai.com,Safe,0.31
+https://www.netflix.com,Safe,4.02
+https://www.adobe.com,Safe,0.57
+https://www.ibm.com,Safe,0.03
+https://www.oracle.com,Safe,0.28
+https://www.salesforce.com,Safe,0.77
+https://www.nvidia.com,Safe,0.18
+https://www.coursera.org,Safe,0.29
+https://www.w3.org,Safe,0.03
