@@ -1,4 +1,4 @@
-\# 🛡️ AI-Powered Digital Fraud and Phishing Detection System
+  🛡️ AI-Powered Digital Fraud and Phishing Detection System
 
 
 
@@ -6,7 +6,7 @@ An intelligent cybersecurity application that detects phishing URLs, suspicious 
 
 
 
-\## 🚀 Project Overview
+  🚀 Project Overview
 
 
 
@@ -18,7 +18,7 @@ The application combines URL classification using Machine Learning, rule-based m
 
 
 
-\## 🎯 Problem Statement
+  🎯 Problem Statement
 
 
 
@@ -29,94 +29,92 @@ Digital fraud and phishing attacks use deceptive URLs, fake identities, urgent m
 This project provides a multi-layer detection system to identify suspicious communication and explain potential security risks.
 
 
-
-\## ✨ Key Features
-
-
-
-\### 1. Website URL Scanner
-
-\- Detects safe and phishing URLs.
-
-\- Uses a trained Machine Learning model.
-
-\- Displays prediction confidence.
-
-\- Extracts URL characteristics such as HTTPS, domain length, hyphens, dots, and subdomains.
+  ✨ Key Features
 
 
 
-\### 2. SMS Phishing Scanner
+ 1. Website URL Scanner
 
-\- Analyzes suspicious SMS content.
+- Detects safe and phishing URLs.
 
-\- Detects urgent language and sensitive information requests.
+- Uses a trained Machine Learning model.
 
-\- Identifies suspicious reward messages.
+- Displays prediction confidence.
 
-\- Extracts embedded URLs.
-
-\- Combines rule-based analysis with URL ML predictions.
+- Extracts URL characteristics such as HTTPS, domain length, hyphens, dots, and subdomains.
 
 
 
-\### 3. Email Phishing Scanner
+  2. SMS Phishing Scanner
 
-\- Analyzes suspicious email content.
+- Analyzes suspicious SMS content.
 
-\- Detects impersonation language and suspicious indicators.
+- Detects urgent language and sensitive information requests.
 
-\- Extracts and analyzes embedded links.
+- Identifies suspicious reward messages.
 
-\- Classifies messages into Safe, Suspicious, and Malicious.
+- Extracts embedded URLs.
 
-
-
-\### 4. Domain Impersonation Detection
-
-\- Checks for possible brand impersonation.
-
-\- Identifies suspicious domain similarities.
-
-\- Supports brands including Google, PayPal, Microsoft, Amazon, Apple, Facebook, and GitHub.
+- Combines rule-based analysis with URL ML predictions.
 
 
 
-\### 5. Explainable AI
+ 3. Email Phishing Scanner
 
-\- Provides explanations for URL predictions.
+- Analyzes suspicious email content.
 
-\- Displays important contributing URL features.
+- Detects impersonation language and suspicious indicators.
 
-\- Helps users understand suspicious patterns.
+- Extracts and analyzes embedded links.
 
-
-
-\### 6. Security Analytics Dashboard
-
-\- Displays total URL and message scans.
-
-\- Shows safe and phishing URL statistics.
-
-\- Displays message threat distribution.
-
-\- Tracks potential brand impersonations.
-
-\- Maintains scan history.
+- Classifies messages into Safe, Suspicious, and Malicious.
 
 
 
-\### 7. Permanent Scan History
+  4. Domain Impersonation Detection
 
-\- Stores URL predictions.
+- Checks for possible brand impersonation.
 
-\- Stores SMS and email analysis results.
+- Identifies suspicious domain similarities.
 
-\- Provides historical records and CSV downloads.
+- Supports brands including Google, PayPal, Microsoft, Amazon, Apple, Facebook, and GitHub.
+
+
+ 5. Explainable AI
+
+- Provides explanations for URL predictions.
+
+- Displays important contributing URL features.
+
+- Helps users understand suspicious patterns.
 
 
 
-\## 🧠 Technologies Used
+  6. Security Analytics Dashboard
+
+- Displays total URL and message scans.
+
+- Shows safe and phishing URL statistics.
+
+- Displays message threat distribution.
+
+- Tracks potential brand impersonations.
+
+- Maintains scan history.
+
+
+
+  7. Permanent Scan History
+
+- Stores URL predictions.
+
+- Stores SMS and email analysis results.
+
+- Provides historical records and CSV downloads.
+
+
+
+ 🧠 Technologies Used
 
 
 
@@ -146,7 +144,7 @@ This project provides a multi-layer detection system to identify suspicious comm
 
 
 
-\## 🏗️ System Architecture
+  🏗️ System Architecture
 
 
 
@@ -160,11 +158,11 @@ Input Processing and URL Extraction
 
 Multi-Layer Threat Analysis  
 
-\- Rule-Based Message Detection
+- Rule-Based Message Detection
 
-\- Machine Learning URL Classification
+- Machine Learning URL Classification
 
-\- Domain Impersonation Detection  
+- Domain Impersonation Detection  
 
 ↓  
 
@@ -180,7 +178,7 @@ Analytics Dashboard and Permanent History
 
 
 
-\## 📊 Machine Learning Model Evaluation
+ 📊 Machine Learning Model Evaluation
 
 
 
@@ -188,7 +186,7 @@ The URL classification model was trained and evaluated using the UCI PhiUSIIL Ph
 
 
 
-\*\*Recorded held-out test results:\*\*
+\\Recorded held-out test results:\\
 
 
 
@@ -214,7 +212,7 @@ These metrics represent the recorded held-out dataset evaluation, not guaranteed
 
 
 
-\### Application Testing Statistics
+  Application Testing Statistics
 
 
 
@@ -244,7 +242,7 @@ These are application usage statistics and are separate from model evaluation me
 
 
 
-\## 📁 Project Structure
+  📁 Project Structure
 
 
 
@@ -308,21 +306,21 @@ DEFENDX-Phishing-Detector/
 
 
 
-\## ⚙️ Installation and Setup
+  ⚙️ Installation and Setup
 
 
 
-\### Prerequisites
+ Prerequisites
 
-\- Windows 10 or Windows 11
+- Windows 10 or Windows 11
 
-\- Python 3.13
+- Python 3.13
 
-\- pip
+- pip
 
 
 
-\### Step 1: Clone the repository
+  Step 1: Clone the repository
 
 
 
@@ -334,7 +332,7 @@ git clone YOUR\_GITHUB\_REPOSITORY\_URL
 
 
 
-\### Step 2: Enter the project directory
+  Step 2: Enter the project directory
 
 
 
@@ -345,8 +343,7 @@ cd DEFENDX-Phishing-Detector
 ```
 
 
-
-\### Step 3: Create a virtual environment
+  Step 3: Create a virtual environment
 
 
 
@@ -358,7 +355,7 @@ python -m venv .venv
 
 
 
-\### Step 4: Activate the environment
+  Step 4: Activate the environment
 
 
 
@@ -374,7 +371,7 @@ Windows CMD:
 
 
 
-\### Step 5: Install dependencies
+  Step 5: Install dependencies
 
 
 
@@ -386,7 +383,7 @@ pip install -r requirements.txt
 
 
 
-\### Step 6: Run the application
+ Step 6: Run the application
 
 
 
@@ -410,91 +407,91 @@ http://localhost:8501
 
 
 
-\*\*Note:\*\* The trained model file must be present in the models folder before running the application.
+\\Note:\\ The trained model file must be present in the models folder before running the application.
 
 
 
-\## 🔬 Testing
+ 🔬 Testing
 
 
 
 The application was manually tested using:
 
-\- Legitimate SMS and emails.
+- Legitimate SMS and emails.
 
-\- Suspicious bank verification messages.
+- Suspicious bank verification messages.
 
-\- Malicious OTP and reward scam messages.
+- Malicious OTP and reward scam messages.
 
-\- Legitimate website URLs.
+- Legitimate website URLs.
 
-\- Phishing URLs.
+- Phishing URLs.
 
-\- Brand impersonation examples.
+- Brand impersonation examples.
 
-\- Embedded links in emails and SMS messages.
-
-
-
-\## ⚠️ Limitations
+- Embedded links in emails and SMS messages.
 
 
 
-\- Machine Learning predictions are estimates and are not guarantees.
-
-\- Some legitimate URLs may be incorrectly classified as phishing.
-
-\- The model may be sensitive to URL formatting.
-
-\- Brand impersonation detection currently supports a limited list of known brands.
-
-\- Rule-based message detection depends on configured indicators.
-
-\- Real-world performance requires further testing with diverse and independently collected data.
-
-\- The application analyzes submitted URL text and does not visit submitted websites.
+ ⚠️ Limitations
 
 
 
-\## 🔮 Future Scope
+- Machine Learning predictions are estimates and are not guarantees.
+
+- Some legitimate URLs may be incorrectly classified as phishing.
+
+- The model may be sensitive to URL formatting.
+
+- Brand impersonation detection currently supports a limited list of known brands.
+
+- Rule-based message detection depends on configured indicators.
+
+- Real-world performance requires further testing with diverse and independently collected data.
+
+- The application analyzes submitted URL text and does not visit submitted websites.
 
 
 
-\- Integration with real-time threat intelligence feeds.
-
-\- Improved detection of shortened and redirected URLs.
-
-\- Advanced NLP-based email and SMS analysis.
-
-\- Expanded brand impersonation detection.
-
-\- Improved model generalization and false-positive reduction.
-
-\- Browser extension for real-time protection.
-
-\- Multilingual phishing message detection.
-
-\- User reporting and threat intelligence sharing.
+🔮 Future Scope
 
 
 
-\## 👩‍💻 Project Information
+- Integration with real-time threat intelligence feeds.
+
+- Improved detection of shortened and redirected URLs.
+
+- Advanced NLP-based email and SMS analysis.
+
+- Expanded brand impersonation detection.
+
+- Improved model generalization and false-positive reduction.
+
+- Browser extension for real-time protection.
+
+- Multilingual phishing message detection.
+
+- User reporting and threat intelligence sharing.
 
 
 
-\*\*Event:\*\* DEFEND X – Code Today, Secure Tomorrow  
-
-\*\*Domain:\*\* Cyber Security in User Safety \& Awareness  
-
-\*\*Problem Statement:\*\* Intelligent Digital Fraud and Phishing Detection System
+👩‍💻 Project Information
 
 
 
-\*\*Team Name:\*\* Dellulu
+\\Event:\\ DEFEND X – Code Today, Secure Tomorrow  
+
+\\Domain:\\Cyber Security in User Safety \& Awareness  
+
+\\Problem Statement:\\Intelligent Digital Fraud and Phishing Detection System
 
 
 
-\## 📌 Disclaimer
+\\Team Name:\\ Dellulu
+
+
+
+\ 📌 Disclaimer
 
 
 
@@ -506,5 +503,5 @@ This application is a cybersecurity prototype developed for educational and hack
 
 
 
-\*\*Built for safer digital communication and phishing awareness.\*\*
+ \Built for safer digital communication and phishing awareness.\ 
 
