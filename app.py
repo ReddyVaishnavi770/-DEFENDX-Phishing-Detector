@@ -12,6 +12,8 @@ from datetime import datetime
 from urllib.parse import urlparse
 from difflib import SequenceMatcher
 from message_detector import analyze_message
+from qr_detector import analyze_qr_image
+from qr_analysis import analyze_qr_content
 
 
 # ==========================================
@@ -27,6 +29,7 @@ st.set_page_config(
 MODEL_PATH = "models/phishing_detector.joblib"
 HISTORY_PATH = "reports/prediction_history.csv"
 MESSAGE_HISTORY_PATH = "reports/message_history.csv"
+QR_HISTORY_PATH = "reports/qr_scan_history.csv"
 
 
 # ==========================================
@@ -201,6 +204,35 @@ def save_history(url, prediction, confidence, impersonation):
     )
 
 
+
+
+# ==========================================
+# SAVE QR SCAN HISTORY
+# ==========================================
+
+def save_qr_history(content, content_type, prediction,
+                    confidence, impersonation_status, possible_brand):
+
+    os.makedirs("reports", exist_ok=True)
+
+    record = pd.DataFrame([{
+        "Date and Time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "Extracted Content": content,
+        "Content Type": content_type,
+        "ML Prediction": prediction,
+        "Confidence": round(confidence, 2),
+        "Impersonation Status": impersonation_status,
+        "Possible Brand": possible_brand
+    }])
+
+    record.to_csv(
+        QR_HISTORY_PATH,
+        mode="a",
+        header=not os.path.exists(QR_HISTORY_PATH),
+        index=False
+    )
+
+
 # ==========================================
 # READ URL HISTORY
 # ==========================================
@@ -326,6 +358,8 @@ def message_scanner(message_type):
     # ======================================
 
     result = analyze_message(message_text)
+
+    detected_language = result["Detected Language"]
 
     base_score = result["Risk Score"]
     findings = list(result["Findings"])
@@ -472,6 +506,8 @@ def message_scanner(message_type):
     st.divider()
     st.subheader("🔍 Message Analysis Results")
 
+    st.info(f"🌐 Detected Language: **{detected_language}**")
+
     col1, col2 = st.columns(2)
 
     col1.metric(
@@ -589,6 +625,7 @@ def message_scanner(message_type):
                 "%Y-%m-%d %H:%M:%S"
             ),
             "Message Type": message_type,
+            "Detected Language": detected_language,
             "Message": message_text,
             "Classification": classification,
             "Risk Score": final_score,
@@ -662,6 +699,7 @@ page = st.sidebar.radio(
     [
         "Home",
         "URL Scanner",
+        "QR Scanner",
         "SMS Scanner",
         "Email Scanner",
         "Explainable AI",
@@ -748,6 +786,256 @@ if page == "Home":
         st.markdown("### 📜 Scan History")
         st.write("Review previously scanned records.")
 
+
+# ==========================================
+# QR CODE SCANNER PAGE
+# ==========================================
+
+elif page == "QR Scanner":
+
+    st.title("📷 QR Code Phishing Detector")
+
+    st.write(
+        "Upload a QR code image to extract and analyze "
+        "its embedded URL or text."
+    )
+
+    st.warning(
+        "Security notice: Extracted links are analyzed as text. "
+        "DEFEND X never opens or visits the embedded websites."
+    )
+
+    with st.form("qr_scanner_form"):
+
+        uploaded_qr = st.file_uploader(
+            "Upload QR Code Image",
+            type=["png", "jpg", "jpeg", "bmp", "webp"],
+            help="Upload an image containing one or more QR codes."
+        )
+
+        qr_submitted = st.form_submit_button(
+            "🔍 Scan QR Code",
+            width="stretch"
+        )
+
+    if qr_submitted:
+
+        if uploaded_qr is None:
+
+            st.warning("Please upload a QR code image.")
+
+        else:
+
+            try:
+
+                image_bytes = uploaded_qr.getvalue()
+
+                with st.spinner("Detecting QR code..."):
+
+                    qr_result = analyze_qr_image(image_bytes)
+
+                if not qr_result["success"]:
+
+                    st.error(qr_result["message"])
+
+                else:
+
+                    st.success(qr_result["message"])
+
+                    for index, item in enumerate(
+                        qr_result["results"],
+                        start=1
+                    ):
+
+                        st.divider()
+                        st.subheader(f"QR Code {index}")
+
+                        content = item["content"]
+
+                        st.write("**Extracted Content:**")
+                        st.code(content, language="text")
+
+                        if item["is_url"]:
+
+                            analysis = analyze_qr_content(
+                                content,
+                                model,
+                                check_impersonation,
+                                analyze_url
+                            )
+
+                            if analysis["Status"] != "Analysis completed":
+
+                                st.error(
+                                    analysis.get(
+                                        "Message",
+                                        analysis["Status"]
+                                    )
+                                )
+
+                                save_qr_history(
+                                    content,
+                                    "URL",
+                                    "Analysis failed",
+                                    0,
+                                    "Not analyzed",
+                                    ""
+                                )
+
+                                continue
+
+                            st.subheader("🛡️ Security Analysis")
+
+                            prediction = analysis["ML Prediction"]
+                            confidence = analysis["Confidence"]
+
+                            save_qr_history(
+                                content,
+                                "URL",
+                                prediction,
+                                confidence,
+                                analysis["Impersonation Status"],
+                                analysis["Possible Brand"]
+                            )
+
+                            col1, col2 = st.columns(2)
+
+                            col1.metric(
+                                "ML Prediction",
+                                prediction
+                            )
+
+                            col2.metric(
+                                "Model Confidence",
+                                f"{confidence:.2f}%"
+                            )
+
+                            if prediction == "Phishing":
+
+                                st.error("🚨 PHISHING QR CODE URL DETECTED")
+
+                            else:
+
+                                st.success(
+                                    "ML model predicts this URL is Safe"
+                                )
+
+                            st.caption(
+                                "Model confidence is an estimate, "
+                                "not a guarantee of website safety."
+                            )
+
+                            st.subheader(
+                                "🔎 Brand Impersonation Analysis"
+                            )
+
+                            if (
+                                analysis["Impersonation Status"]
+                                == "Potential impersonation"
+                            ):
+
+                                st.error(
+                                    "⚠️ Potential Brand Impersonation Detected"
+                                )
+
+                                st.write(
+                                    "**Possible Brand:**",
+                                    analysis["Possible Brand"]
+                                )
+
+                                st.metric(
+                                    "Brand Similarity",
+                                    f'{analysis["Brand Similarity"]:.2f}%'
+                                )
+
+                            else:
+
+                                st.success(
+                                    "No known brand impersonation pattern detected."
+                                )
+
+                            st.subheader("📊 URL Feature Analysis")
+
+                            st.dataframe(
+                                pd.DataFrame(
+                                    list(
+                                        analysis["URL Features"].items()
+                                    ),
+                                    columns=["Feature", "Value"]
+                                ),
+                                hide_index=True,
+                                width="stretch"
+                            )
+
+                            st.subheader("🔍 Detection Findings")
+
+                            for finding in analysis["Findings"]:
+
+                                st.write("• " + finding)
+
+                            if (
+                                prediction == "Phishing"
+                                or analysis["Impersonation Status"]
+                                == "Potential impersonation"
+                            ):
+
+                                st.error(
+                                    "Security warning: Do not visit "
+                                    "this QR code link."
+                                )
+
+                        else:
+
+                            st.info(
+                                "This QR code contains text, not a "
+                                "supported HTTP/HTTPS URL. "
+                                "No website was opened."
+                            )
+
+                            st.write("**Content Type:** Text")
+
+                            save_qr_history(
+                                content,
+                                "Text",
+                                "Text - Not applicable",
+                                0,
+                                "Not applicable",
+                                ""
+                            )
+
+            except Exception as error:
+
+                st.error(
+                    f"QR scanning failed: {error}"
+                )
+
+
+
+    st.divider()
+    st.subheader("📜 Saved QR Scan History")
+
+    if os.path.exists(QR_HISTORY_PATH):
+
+        try:
+            qr_history = pd.read_csv(QR_HISTORY_PATH)
+
+            st.dataframe(
+                qr_history.iloc[::-1],
+                hide_index=True,
+                width="stretch"
+            )
+
+            st.caption(
+                f"Total QR scans saved: {len(qr_history)}"
+            )
+
+        except Exception as error:
+            st.error(
+                f"Could not read QR history: {error}"
+            )
+
+    else:
+        st.info("No QR scan history available yet.")
 
 # ==========================================
 # URL SCANNER PAGE
@@ -1075,6 +1363,15 @@ elif page == "Analytics Dashboard":
 
     else:
 
+        # Support older history files without language data
+        if "Detected Language" not in message_history.columns:
+            message_history["Detected Language"] = "Unknown"
+
+        message_history["Detected Language"] = (
+            message_history["Detected Language"]
+            .fillna("Unknown")
+        )
+
         total_messages = len(message_history)
 
         sms_count = (
@@ -1123,6 +1420,47 @@ elif page == "Analytics Dashboard":
         st.subheader("Message Threat Distribution")
         st.bar_chart(message_chart)
 
+        # Language-wise security analytics
+        st.divider()
+        st.subheader("🌐 Language-wise Security Analytics")
+
+        language_order = [
+            "English",
+            "Telugu",
+            "Hindi",
+            "Tamil",
+            "Unknown"
+        ]
+
+        language_counts = (
+            message_history["Detected Language"]
+            .value_counts()
+            .reindex(language_order, fill_value=0)
+        )
+
+        language_chart = pd.DataFrame({
+            "Number of Scans": language_counts
+        })
+
+        st.bar_chart(language_chart)
+
+        st.subheader("Language-wise Scan Counts")
+
+        for language in language_order:
+            st.metric(
+                f"{language} Scans",
+                int(language_counts[language])
+            )
+
+        # Threat classification by detected language
+        language_threat_chart = pd.crosstab(
+            message_history["Detected Language"],
+            message_history["Classification"]
+        )
+
+        st.subheader("Language-wise Threat Classification")
+        st.bar_chart(language_threat_chart)
+
         average_risk = message_history["Risk Score"].mean()
 
         st.subheader("Average Message Risk Score")
@@ -1144,6 +1482,7 @@ elif page == "Analytics Dashboard":
                 [
                     "Date and Time",
                     "Message Type",
+                    "Detected Language",
                     "Classification",
                     "Risk Score"
                 ]
